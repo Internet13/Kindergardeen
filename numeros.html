@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juego de Números</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(#ffb700, #909203);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .numero {
+      font-size: 4rem;
+      margin: 20px 0;
+    }
+    .opciones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+    .opciones button,
+    .opciones a{
+      padding: 15px 25px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #f8b500;
+      color: white;
+      text-decoration: none;
+    }
+    .resultado {
+      margin-top: 30px;
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="opciones"><a href="index.html">Regresar</a></div>
+  <h1>¿Cómo se dice este número en inglés?</h1>
+  <div class="numero" id="numero"></div>
+
+  <div class="opciones" id="opciones"></div>
+
+  <div class="resultado" id="resultado"></div>
+
+  <script>
+    // Palabras en inglés para los números del 1 al 30
+    const numerosEnIngles = [
+      "","one","two","three","four","five","six","seven","eight","nine","ten",
+    ];
+
+    let pregunta = 0;     // Contador de preguntas
+    let aciertos = 0;     // Contador de respuestas correctas
+
+    function nuevaPregunta() {
+      if (pregunta >= 10) {
+        document.getElementById("resultado").innerText =
+          "Juego terminado. Aciertos: " + aciertos + " de 10";
+        document.getElementById("numero").innerText = "";
+        document.getElementById("opciones").innerHTML = "";
+        return;
+      }
+
+      pregunta++;
+      let numero = Math.floor(Math.random() * 10) + 1; // Número aleatorio 1-30
+      document.getElementById("numero").innerText = numero;
+
+      let correcta = numerosEnIngles[numero]; // Traducción correcta
+
+      // Crear 3 opciones falsas al azar
+      let opciones = [correcta];
+      while (opciones.length < 4) {
+        let falsa = numerosEnIngles[Math.floor(Math.random() * 10) + 1];
+        if (!opciones.includes(falsa)) {
+          opciones.push(falsa);
+        }
+      }
+
+      // Mezclar las opciones
+      opciones.sort(() => Math.random() - 0.5);
+
+      // Mostrar botones
+      let contenedor = document.getElementById("opciones");
+      contenedor.innerHTML = "";
+      opciones.forEach(opcion => {
+        let boton = document.createElement("button");
+        boton.innerText = opcion;
+        boton.onclick = () => {
+          if (opcion === correcta) {
+            aciertos++;
+          }
+          nuevaPregunta();
+        };
+        contenedor.appendChild(boton);
+      });
+    }
+
+    // Iniciar juego
+    nuevaPregunta();
+  </script>
+  </body>
+</html>

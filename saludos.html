@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saludos con Audio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(#0093E9, #80D0C7);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+    .saludo{
+      background: #f8b500;
+      border-radius: 15px;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .saludo:hover {
+      transform: scale(1.05);
+      background: #e09c00;
+    }
+    .saludo img {
+      width: 80px;
+      height: 80px;
+      display: block;
+      margin: auto;
+    }
+    .saludo span {
+      display: block;
+      margin-top: 8px;
+      font-size: 1.1rem;
+      color: white;
+    }
+    a {
+      padding: 15px 25px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #f8b500;
+      color: white;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html">Regresar</a>
+  <h1>Greetings (Saludos)</h1>
+  <div class="grid">
+    <div class="saludo" onclick="playSound('hello')">
+      <img src="templates/hello.png" alt="Hello">
+      <span>Hello - Hola</span>
+    </div>
+
+    <div class="saludo" onclick="playSound('good morning')">
+      <img src="templates/good morning.png" alt="Good Morning">
+      <span>Good Morning - Buenos Dias</span>
+    </div>
+
+    <div class="saludo" onclick="playSound('bye')">
+      <img src="templates/bye.png" alt="Hello">
+      <span>Bye - Adios</span>
+    </div>
+
+    <div class="saludo" onclick="playSound('good night')">
+      <img src="templates/good night.png" alt="Good Night">
+      <span>Good Night - Buenas Noches</span>
+    </div>
+    
+    <div class="saludo" onclick="playSound('how are you')">
+      <img src="templates/how are you.png" alt="How are You">
+      <span>How are you? - Como estas?</span>
+    </div>
+
+
+  </div>
+
+  <script>
+    function playSound(name) {
+      const audio = new Audio(`audios/${name}.mp3`);
+      audio.play();
+    }
+  </script>
+</body>
+</html>

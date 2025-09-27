@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juego de Colores</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(#ffb700, #909203);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    #circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 20px auto;
+      border: 3px solid white;
+    }
+    .opciones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+    .opciones button,
+    a {
+      padding: 15px 25px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #f8b500;
+      color: white;
+      text-decoration: none;
+    }
+    .resultado {
+      margin-top: 30px;
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="opciones"><a href="index.html">Regresar</a></div>
+  <h1>¿Qué color es este?</h1>
+  <div id="circle"></div>
+
+  <div class="opciones" id="opciones"></div>
+
+  <div class="resultado" id="resultado"></div>
+
+  <script>
+    // Colores primarios
+    const colores = [
+      {nombre: "red", valor: "red"},
+      {nombre: "blue", valor: "blue"},
+      {nombre: "yellow", valor: "yellow"}
+    ];
+
+    let pregunta = 0;     // Contador de preguntas
+    let aciertos = 0;     // Respuestas correctas
+
+    function nuevaPregunta() {
+      if (pregunta >= 5) {
+        document.getElementById("resultado").innerText =
+          "Juego terminado. Aciertos: " + aciertos + " de 5";
+        document.getElementById("circle").style.background = "transparent";
+        document.getElementById("opciones").innerHTML = "";
+        return;
+      }
+
+      pregunta++;
+      let indice = Math.floor(Math.random() * colores.length);
+      let colorCorrecto = colores[indice];
+
+      // Pintar círculo
+      document.getElementById("circle").style.background = colorCorrecto.valor;
+
+      // Crear opciones (exactamente los 3 primarios en orden aleatorio)
+      let opciones = [...colores];
+      opciones.sort(() => Math.random() - 0.5);
+
+      // Mostrar botones
+      let contenedor = document.getElementById("opciones");
+      contenedor.innerHTML = "";
+      opciones.forEach(opcion => {
+        let boton = document.createElement("button");
+        boton.innerText = opcion.nombre;
+        boton.onclick = () => {
+          if (opcion.nombre === colorCorrecto.nombre) {
+            aciertos++;
+          }
+          nuevaPregunta();
+        };
+        contenedor.appendChild(boton);
+      });
+    }
+
+    // Iniciar juego
+    nuevaPregunta();
+  </script>
+</body>
+</html>
